@@ -104,7 +104,11 @@ ol.steps b{color:var(--accent)}
 :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 
 /* --- 画面切り替え・ストーリー・サイド --- */
-.views{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--surface2);border-radius:12px;padding:4px;margin-top:14px}
+.mcard{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.mcard summary{cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-weight:700}
+.mcard[open] summary{margin-bottom:8px}
+.mcard .ext{display:inline-block;margin:8px 12px 0 0}
+.views{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--surface2);border-radius:12px;padding:4px;margin-top:14px}
 .view{font:inherit;font-weight:700;font-size:14px;border:none;background:transparent;color:var(--muted);border-radius:9px;padding:9px 4px;cursor:pointer}
 .view[aria-selected="true"]{background:var(--surface);color:var(--fg);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .view:focus-visible,.mopen:focus-visible{outline:2px solid var(--accent);outline-offset:2px}

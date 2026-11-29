@@ -292,6 +292,13 @@ function renderView() {
   $('#vStory').hidden = ui.view !== 'story';
   $('#vSide').hidden = ui.view !== 'side';
   $('#vItems').hidden = ui.view !== 'items';
+  $('#vMoney').hidden = ui.view !== 'money';
+}
+// ---------- 金策（章ごとの稼ぎ方。チェックはなし） ----------
+function renderMoney() {
+  const list = D.money || [];
+  const chs = [...new Set(list.map((m) => m.ch))].sort((a, b) => b - a);
+  $('#moneyList').innerHTML = chs.map((c) => `<h3 class="grp">${c}章から</h3><div class="mlist">${list.filter((m) => m.ch === c).map((m) => `<details class="mcard"><summary><span class="nm">${m.n}</span>${m.amt ? `<span class="chip money">${m.amt}</span>` : ''}</summary>${guideHtml(m)}${(m.src || []).map(([u, t]) => `<a class="ext" href="${u}" target="_blank" rel="noopener">${t} ↗</a>`).join('')}</details>`).join('')}</div>`).join('') || '<div class="empty">まだありません</div>';
 }
 function renderAll() {
   renderStats();
@@ -299,6 +306,7 @@ function renderAll() {
   if (ui.view === 'story') renderStory();
   if (ui.view === 'side') renderSide();
   if (ui.view === 'items') renderItems();
+  if (ui.view === 'money') renderMoney();
 }
 
 function toggle(id) {
