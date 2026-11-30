@@ -233,7 +233,7 @@ function matches(it) {
 }
 
 function chips(it) {
-  const c = [`<span class="chip ${it.cat}">${it.cat === 'w' ? '金武器' : 'レア車'}</span>`];
+  const c = [`<span class="chip ${it.cat}">${it.cat === 'w' ? (it.n.includes('（改造）') ? '改造銃' : '金武器') : 'レア車'}</span>`];
   if (it.miss) c.push('<span class="chip miss">取り逃し注意</span>');
   if (it.gtaplus) c.push('<span class="chip">GTA+</span>');
   if (it.sale) c.push(`<span class="chip ${it.money ? 'money' : ''}"><span class="price">${fmt(it.sale)}</span></span>`);
