@@ -193,6 +193,7 @@ function guideHtml(g) {
    <h4>流れ</h4><ol class="flow">${g.f.map((s) => `<li>${s}</li>`).join('')}</ol>
    ${list('分岐・選択肢', g.c, 'tips')}
    ${list('取り逃し', g.m, 'tips miss')}
+   ${(g.x || []).map(([t, arr]) => list(t, arr, 'tips')).join('')}
    ${list('コツ', g.h, 'tips')}
    ${g.r ? `<p class="rew"><b>報酬</b>${g.r}</p>` : ''}
   </div>`;
