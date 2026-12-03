@@ -293,6 +293,14 @@ function renderView() {
   $('#vSide').hidden = ui.view !== 'side';
   $('#vItems').hidden = ui.view !== 'items';
   $('#vMoney').hidden = ui.view !== 'money';
+  $('#vSettings').hidden = ui.view !== 'settings';
+}
+// ---------- 設定（おすすめ設定の比較表。チェックはなし） ----------
+function renderSettings() {
+  const s = D.settings;
+  if (!s) { $('#setList').innerHTML = '<div class="empty">まだありません</div>'; return; }
+  const head = `<tr><th>項目</th>${s.cols.map(([u, t]) => `<th><a href="${u}" target="_blank" rel="noopener">${t}</a></th>`).join('')}</tr>`;
+  $('#setList').innerHTML = `<p class="hint">${s.note}</p>${videoHtml(s.v)}` + s.groups.map((g) => `<h3 class="grp">${g.t}</h3><div class="stwrap"><table class="stbl"><thead>${head}</thead><tbody>${g.rows.map(([n, a, b, m]) => `<tr${m && m.startsWith('◎') ? ' class="same"' : ''}><th>${n}${m ? `<small>${m}</small>` : ''}</th><td>${a || '—'}</td><td>${b || '—'}</td></tr>`).join('')}</tbody></table></div>`).join('');
 }
 // ---------- 金策（章ごとの稼ぎ方。チェックはなし） ----------
 function renderMoney() {
@@ -307,6 +315,7 @@ function renderAll() {
   if (ui.view === 'side') renderSide();
   if (ui.view === 'items') renderItems();
   if (ui.view === 'money') renderMoney();
+  if (ui.view === 'settings') renderSettings();
 }
 
 function toggle(id) {
