@@ -185,3 +185,9 @@ section[hidden]{display:none}
 .stbl tr.same td{color:var(--accent)}
 .view{white-space:nowrap}
 @media (max-width:420px){.view{font-size:12px;padding:9px 0;letter-spacing:-.02em}}
+/* 金策の場所ごと（写真付き） */
+.blist{display:grid;gap:6px;margin-bottom:6px}
+.bk{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg)}
+.bk summary{cursor:pointer;font-weight:700;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+.bk[open] summary{margin-bottom:8px}
+.bk .gal{grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin-top:8px}

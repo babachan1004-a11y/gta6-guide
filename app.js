@@ -194,6 +194,7 @@ function guideHtml(g) {
    ${list('分岐・選択肢', g.c, 'tips')}
    ${list('取り逃し', g.m, 'tips miss')}
    ${(g.x || []).map(([t, arr]) => list(t, arr, 'tips')).join('')}
+   ${g.b ? `<h4>場所ごとの入り方（写真はタップで拡大）</h4><div class="blist">${g.b.map((b) => `<details class="bk"><summary>${b.n}${b.amt ? `<span class="chip money">${b.amt}</span>` : ''}</summary><ol class="flow">${b.f.map((s) => `<li>${s}</li>`).join('')}</ol><div class="gal">${b.im.map(([f, c]) => `<figure><button data-img="img/${f}.jpg" aria-label="${c}を拡大"><img src="img/${f}.jpg" alt="${c}" loading="lazy"></button><figcaption>${c}</figcaption></figure>`).join('')}</div>${b.v ? `<a class="ext" href="https://youtu.be/${b.v[0]}?t=${b.v[1]}" target="_blank" rel="noopener">この場所の動画（${mmss(b.v[1])}〜） ↗</a>` : ''}</details>`).join('')}</div>` : ''}
    ${list('コツ', g.h, 'tips')}
    ${g.r ? `<p class="rew"><b>報酬</b>${g.r}</p>` : ''}
   </div>`;
